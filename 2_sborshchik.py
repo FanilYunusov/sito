@@ -104,7 +104,7 @@ async def один_чат(клиент, чат, название, с_каког�
 async def главная():
     ключ = СЕКРЕТ / "telegram.json"
     if not ключ.exists():
-        raise SystemExit("Сначала выполни шаг 1 (вход в Telegram): python 1_vhod.py")
+        raise SystemExit("Сначала выполни шаг 1 (вход в Telegram): python3 zapusk.py 1 (на Windows: py zapusk.py 1)")
     список = строки(ПАПКА / "moi_chaty.txt")
     if not список:
         raise SystemExit("Файл moi_chaty.txt пустой. Впиши туда названия чатов (по одному на строку).")
@@ -114,7 +114,7 @@ async def главная():
     async with TelegramClient(str(СЕКРЕТ / "sito"), int(д["api_id"]), д["api_hash"],
                               flood_sleep_threshold=600) as клиент:     # паузы Telegram до 10 минут ждём сами
         if not await клиент.is_user_authorized():
-            raise SystemExit("Вход в Telegram не выполнен. Запусти шаг 1: python 1_vhod.py")
+            raise SystemExit("Вход в Telegram не выполнен. Запусти шаг 1: python3 zapusk.py 1 (на Windows: py zapusk.py 1)")
         чаты, не_найдено = await найти_чаты(клиент, список)
         for с in не_найдено:
             print(f"  не нашёл чат: «{с}». Скопируй название точно из vse_moi_chaty.txt")
