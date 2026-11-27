@@ -1,0 +1,17 @@
+# Личное: никогда не выкладывать
+sekret/
+*.session
+*.session-journal
+vygruzki/
+pakety/
+otchety/
+vse_moi_chaty.txt
+slovari/moi_chastye_slova.txt
+slovari/svyazannye.txt
+.venv/
+__pycache__/
+.DS_Store
+# Свои настройки (образцы лежат в primery/)
+moi_chaty.txt
+moi_temy.txt
+nastroyki.txt
